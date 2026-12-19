@@ -1,4 +1,5 @@
 import  express  from "express";
+import { env } from "./config/env.js";
 
 const app = express();
 
@@ -7,6 +8,6 @@ app.get("/health", (_req, res)=>{
     res.json({status:"ok"});
 });
 
-app.listen(4000, ()=>{
-    console.log("API is running on http://localhost:4000");
+app.listen(env.PORT, ()=>{
+    console.log(`API is running on http://localhost:${env.PORT}`);
 });
