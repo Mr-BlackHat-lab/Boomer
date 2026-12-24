@@ -1,11 +1,13 @@
 import  express  from "express";
 import { env } from "./config/env.js";
+import { prisma } from "./libs/prisma.js";
 
 const app = express();
 
-app.get("/health", (_req, res)=>{
+app.get("/health", async(_req, res)=>{
     console.log("someone hit /health");
-    res.json({status:"ok"});
+    await prisma.$queryRaw`SELECT 1`;
+    res.json({status:"ok", db:"up"});
 });
 
 app.listen(env.PORT, ()=>{
