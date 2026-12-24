@@ -1,3 +1,4 @@
+---
 services:
   db:
     image: postgres:17
@@ -7,7 +8,7 @@ services:
       POSTGRES_PASSWORD: jira
       POSTGRES_DB: jira_clone
     ports:
-      - "5432:5432"
+      - '5432:5432'
     volumes:
       - pgdata:/var/lib/postgresql/data
     healthcheck:
@@ -15,6 +16,5 @@ services:
       interval: 5s
       timeout: 5s
       retries: 5
-
 volumes:
-  pgdata:
+  pgdata: null
