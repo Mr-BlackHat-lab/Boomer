@@ -9,6 +9,7 @@ import { prisma } from "./libs/prisma.js";
 import { z } from "zod";
 import { validate } from "./middleware/validate.js";
 import { AppError } from "./libs/errors.js";
+import { authRouter } from "./modules/auth/auth.routes.js";
 
 export const app = express();
 
@@ -30,6 +31,6 @@ app.post(
         res.json({ received: req.valid.body });
     },
 );
-
+app.use("/api/auth", authRouter);
 app.use(notFound);
 app.use(errorHandler);

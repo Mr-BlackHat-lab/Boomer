@@ -18,7 +18,7 @@
   "dependencies": {
     "@prisma/adapter-pg": "^7.10.1",
     "@prisma/client": "^7.10.1",
-    "argon2": "^0.45.2",
+    "argon2": "^0.45.3",
     "cookie-parser": "^1.4.7",
     "cors": "^2.8.6",
     "dotenv": "^18.0.10",
@@ -29,10 +29,10 @@
     "zod": "^4.6.7"
   },
   "allowScripts": {
-    "argon2@0.45.2": true,
     "prisma@7.10.1": true,
     "@prisma/engines@7.10.1": true,
-    "esbuild@0.28.2": true
+    "esbuild@0.28.2": true,
+    "argon2@0.45.3": true
   },
   "devDependencies": {
     "@types/cookie-parser": "^1.4.10",
@@ -46,6 +46,7 @@
     "typescript": "^7.1.2"
   },
   "overrides": {
-    "effect": "3.22.1"
+    "effect": "3.22.1",
+    "mysql2": "^3.25.0"
   }
 }

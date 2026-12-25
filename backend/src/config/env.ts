@@ -6,6 +6,7 @@ const schema = z.object({
     PORT: z.coerce.number().default(4000),
     DATABASE_URL: z.string().min(1),
     JWT_SECRET: z.string().min(32, "JWT TOKEN must be atleast 32 characters"),
+    JWT_EXPIRES_IN: z.string().default("7d"),
     FRONTEND_ORIGIN: z.url(),
 });
 
@@ -17,3 +18,4 @@ if(!parsed.success){
     process.exit(1);
 }
 export const env = parsed.data;
+export const isProd = env.NODE_ENV === "production";
