@@ -10,6 +10,7 @@ import { z } from "zod";
 import { validate } from "./middleware/validate.js";
 import { AppError } from "./libs/errors.js";
 import { authRouter } from "./modules/auth/auth.routes.js";
+import { workspacesRouter } from "./modules/wrokspaces/workspace.routes.js";
 
 export const app = express();
 
@@ -31,6 +32,7 @@ app.post(
         res.json({ received: req.valid.body });
     },
 );
+app.use("/api/workspaces", workspacesRouter);
 app.use("/api/auth", authRouter);
 app.use(notFound);
 app.use(errorHandler);

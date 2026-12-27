@@ -64,8 +64,10 @@ Boomer/
 - JWT sessions use secure HTTP-only cookies.
 - Request validation and centralized error handling are in place.
 - Health and database connectivity endpoints are available.
+- Authenticated workspace endpoints support creation, listing, joining by invite code, and viewing workspace details.
+- Workspace membership authorization is implemented, including admin-only member role updates and member removal.
 
-Workspace, project, issue, comment, and role-management APIs are still to be added.
+Project, issue, and comment APIs are still to be added. Automated tests and API documentation are also pending.
 
 ## Current Frontend Progress
 
@@ -114,5 +116,11 @@ npm run dev
 - `POST /api/auth/login` — log in
 - `POST /api/auth/logout` — log out
 - `GET /api/auth/me` — return the authenticated user
+- `POST /api/workspaces` — create a workspace
+- `GET /api/workspaces` — list the authenticated user's workspaces
+- `POST /api/workspaces/join` — join a workspace using its invite code
+- `GET /api/workspaces/:workspaceId` — view a workspace the user belongs to
+- `PATCH /api/workspaces/:workspaceId/members/:userId` — update a member's role (admin only)
+- `DELETE /api/workspaces/:workspaceId/members/:userId` — remove a member (admin only)
 
-Additional Jira-clone endpoints will be documented as they are implemented.
+Workspace endpoints require an authenticated session. Additional Jira-clone endpoints will be documented as they are implemented.

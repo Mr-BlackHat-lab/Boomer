@@ -16,6 +16,8 @@ The Boomer backend is an Express and TypeScript API backed by PostgreSQL and Pri
 - Argon2 password hashing
 - JWT authentication stored in HTTP-only cookies
 - User register, login, logout, and authenticated profile endpoints
+- Workspace creation, listing, joining by invite code, and detail endpoints
+- Workspace membership checks and admin-only member role updates/removal
 - Database models for:
   - Users
   - Workspaces
@@ -26,13 +28,11 @@ The Boomer backend is an Express and TypeScript API backed by PostgreSQL and Pri
 
 ### Not Implemented Yet
 
-- Workspace CRUD and invite flows
 - Project CRUD endpoints
 - Issue CRUD and Jira-style issue numbering
 - Kanban status updates and drag-and-drop positioning
 - Issue assignment and filtering
 - Comment endpoints
-- Authorization checks for workspace roles
 - Automated tests
 - API documentation such as Swagger/OpenAPI
 
@@ -43,6 +43,12 @@ The Boomer backend is an Express and TypeScript API backed by PostgreSQL and Pri
 - `POST /api/auth/login`
 - `POST /api/auth/logout`
 - `GET /api/auth/me`
+- `POST /api/workspaces` — create a workspace (authenticated)
+- `GET /api/workspaces` — list the authenticated user's workspaces
+- `POST /api/workspaces/join` — join with an invite code (authenticated)
+- `GET /api/workspaces/:workspaceId` — get workspace details (member access required)
+- `PATCH /api/workspaces/:workspaceId/members/:userId` — change a member's role (admin only)
+- `DELETE /api/workspaces/:workspaceId/members/:userId` — remove a member (admin only)
 
 ## Database Models
 
@@ -101,13 +107,19 @@ backend/
 │   ├── middleware/
 │   │   ├── auth.ts
 │   │   ├── errorHandler.ts
-│   │   └── validate.ts
+│   │   ├── validate.ts
+│   │   └── workspaceRole.ts
 │   ├── modules/
-│   │   └── auth/
-│   │       ├── auth.controller.ts
-│   │       ├── auth.routes.ts
-│   │       ├── auth.schema.ts
-│   │       └── auth.service.ts
+│   │   ├── auth/
+│   │   │   ├── auth.controller.ts
+│   │   │   ├── auth.routes.ts
+│   │   │   ├── auth.schema.ts
+│   │   │   └── auth.service.ts
+│   │   └── wrokspaces/
+│   │       ├── workspace.controller.ts
+│   │       ├── workspace.routes.ts
+│   │       ├── workspace.schema.ts
+│   │       └── workspace.service.ts
 │   ├── routes/
 │   │   └── index.ts
 │   ├── types/
@@ -128,7 +140,7 @@ backend/
 - `prisma.config.ts` — Configures the Prisma schema location, migrations directory, and database connection URL.
 - `tsconfig.json` — Controls TypeScript compiler options and module behavior for the backend.
 - `src/server.ts` — Starts the Express server on the configured port and handles graceful shutdown on `SIGINT` and `SIGTERM`.
-- `src/app.ts` — Creates and configures the Express application, including security, CORS, JSON parsing, cookies, health checks, routes, and error middleware.
+- `src/app.ts` — Creates and configures the Express application, including security, CORS, JSON parsing, cookies, health checks, routes, and error middleware. The workspace router is mounted at `/api/workspaces`.
 - `BACKEND.md` — Documents the backend setup, progress, structure, API routes, and development commands.
 
 ### Database Files
@@ -146,6 +158,7 @@ backend/
 ### Middleware
 
 - `src/middleware/auth.ts` — Reads the JWT cookie, verifies the token, and attaches the authenticated user ID to the Express request.
+- `src/middleware/workspaceRole.ts` — Requires workspace membership and, when specified, a particular workspace role.
 - `src/middleware/validate.ts` — Validates request body, query parameters, and route parameters with Zod before controllers run.
 - `src/middleware/errorHandler.ts` — Contains centralized 404 handling and error responses for validation, application, Prisma, and server errors.
 
@@ -160,6 +173,13 @@ backend/
 - `src/modules/auth/auth.routes.ts` — Maps authentication URLs to controller handlers and applies validation or authentication middleware.
 - `src/modules/auth/auth.controller.ts` — Handles HTTP requests and responses for register, login, logout, and profile actions.
 - `src/modules/auth/auth.service.ts` — Contains authentication business logic, including password hashing, credential verification, JWT creation, and user lookup.
+
+### Workspace Module
+
+- `src/modules/wrokspaces/workspace.schema.ts` — Validates workspace creation, joining, member route parameters, and role updates.
+- `src/modules/wrokspaces/workspace.routes.ts` — Defines authenticated workspace routes and applies member/admin authorization.
+- `src/modules/wrokspaces/workspace.controller.ts` — Handles workspace endpoint requests and responses.
+- `src/modules/wrokspaces/workspace.service.ts` — Implements workspace membership and invite-code operations.
 
 ### Supporting Files
 
